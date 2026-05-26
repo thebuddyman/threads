@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bend — italic photo generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>bend</h1>
+      <p>upload a photo. get a slanted, bent version — like the threads logo.</p>
+    </header>
+
+    <main>
+      <label id="drop" for="file">
+        <input id="file" type="file" accept="image/*" hidden />
+        <span class="placeholder">
+          <strong>click or drop an image</strong>
+          <em>jpg · png · webp</em>
+        </span>
+      </label>
+
+      <section id="controls" hidden>
+        <div class="control">
+          <label for="skew">slant</label>
+          <input id="skew" type="range" min="-30" max="30" value="-12" />
+          <output id="skewVal">-12°</output>
+        </div>
+        <div class="control">
+          <label for="bend">bend</label>
+          <input id="bend" type="range" min="-60" max="60" value="20" />
+          <output id="bendVal">20</output>
+        </div>
+        <div class="control">
+          <label for="mono">style</label>
+          <select id="mono">
+            <option value="none">original</option>
+            <option value="mono" selected>black &amp; white</option>
+            <option value="contrast">high contrast</option>
+          </select>
+        </div>
+        <div class="buttons">
+          <button id="download" type="button">download</button>
+          <button id="reset" type="button" class="ghost">new image</button>
+        </div>
+      </section>
+
+      <canvas id="canvas" hidden></canvas>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
